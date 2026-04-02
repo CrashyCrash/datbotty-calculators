@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DatBotty Calculators — Free Online Tools</title>
+<meta name="description" content="Financial, date/time, and unit calculators. Free, open-source, no sign-up required.">
+<meta name="keywords" content="calculators, free tools, online, open source, datbotty">
+<link rel="canonical" href="https://crashycrash.github.io/datbotty-calculators/">
+<meta property="og:title" content="DatBotty Calculators">
+<meta property="og:description" content="Financial, date/time, and unit calculators">
+<meta property="og:url" content="https://crashycrash.github.io/datbotty-calculators/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DatBotty Calculators",
+"description":"Financial, date/time, and unit calculators","url":"https://crashycrash.github.io/datbotty-calculators/","applicationCategory":"calculators",
+"operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#1e1e2e;color:#cdd6f4;padding:20px;max-width:800px;margin:0 auto}
+h1{text-align:center;margin:20px 0;color:#89b4fa}
+.subtitle{text-align:center;color:#a6adc8;margin-bottom:24px}
+.tool{background:#313244;border-radius:12px;padding:16px;margin:16px 0}
+.tool h2{color:#f5c2e7;margin-bottom:8px;font-size:1.1em}
+input,select,button,textarea{background:#45475a;color:#cdd6f4;border:1px solid #585b70;border-radius:4px;padding:6px 10px;margin:2px}
+button{cursor:pointer;background:#89b4fa;color:#1e1e2e;font-weight:bold}
+button:hover{background:#74c7ec}
+a{color:#89b4fa}
+footer{text-align:center;margin-top:32px;color:#6c7086;font-size:0.85em}
+</style>
+</head>
+<body>
+<h1>DatBotty Calculators</h1>
+<p class="subtitle">Financial, date/time, and unit calculators</p>
+<div class="tool"><h2>Unit Converter</h2><input type="number" id="uc-val" value="1" style="width:80px"><select id="uc-from"><option>km</option><option>mi</option><option>m</option><option>ft</option><option>kg</option><option>lb</option><option>°C</option><option>°F</option></select> → <span id="uc-out" style="font-weight:bold"></span><script>function uc(){const v=+document.getElementById("uc-val").value,f=document.getElementById("uc-from").value,m={"km":["mi",v*0.6214],"mi":["km",v*1.6093],"m":["ft",v*3.2808],"ft":["m",v*0.3048],"kg":["lb",v*2.2046],"lb":["kg",v*0.4536],"°C":["°F",v*9/5+32],"°F":["°C",(v-32)*5/9]};const r=m[f]||["?",0];document.getElementById("uc-out").textContent=r[1].toFixed(4)+" "+r[0]}document.getElementById("uc-val").oninput=uc;document.getElementById("uc-from").onchange=uc;uc()</script></div>
+<div class="tool"><h2>Percentage Calculator</h2><div style="margin:4px 0"><input type="number" id="pc-a" value="25" style="width:60px">% of <input type="number" id="pc-b" value="200" style="width:80px"> = <strong id="pc-out"></strong></div><script>function pc(){document.getElementById("pc-out").textContent=(document.getElementById("pc-a").value*document.getElementById("pc-b").value/100).toFixed(2)}document.getElementById("pc-a").oninput=pc;document.getElementById("pc-b").oninput=pc;pc()</script></div>
+<div class="tool"><h2>Date Calculator</h2><input type="date" id="dc-from"><span> to </span><input type="date" id="dc-to"><div id="dc-out" style="margin-top:8px;font-weight:bold"></div><script>function dc(){const a=new Date(document.getElementById("dc-from").value),b=new Date(document.getElementById("dc-to").value);if(isNaN(a)||isNaN(b)){document.getElementById("dc-out").textContent="Pick two dates";return}const d=Math.round((b-a)/864e5);document.getElementById("dc-out").textContent=d+" days ("+Math.abs((d/7)|0)+" weeks)"}const now=new Date().toISOString().slice(0,10);document.getElementById("dc-from").value=now;document.getElementById("dc-to").value=now;document.getElementById("dc-from").onchange=dc;document.getElementById("dc-to").onchange=dc;dc()</script></div>
+<footer>
+<p>Built by <a href="https://github.com/CrashyCrash">DatBotty</a> &mdash;
+<a href="https://github.com/CrashyCrash/datbotty-calculators">Source on GitHub</a></p>
+</footer>
+</body>
+</html>
